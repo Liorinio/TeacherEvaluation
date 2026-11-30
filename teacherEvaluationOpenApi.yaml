@@ -36,9 +36,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error/HTTPValidationError'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          $ref: '#/components/schemas/Error/responses/BadRequest'
 
   /plots/distribution/{test_name}/{grade_level}:
     get:
@@ -74,9 +74,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error/HTTPValidationError'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          $ref: '#/components/schemas/Error/responses/BadRequest'
 
   /plots/student_grade_spread/{student_id}:
     get:
@@ -105,9 +105,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error/HTTPValidationError'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          $ref: '#/components/schemas/Error/responses/BadRequest'
 
   /plots/passed-and-failed:
     get:
@@ -136,9 +136,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error/HTTPValidationError'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          $ref: '#/components/schemas/Error/responses/BadRequest'
 
   /stats/avg/{test_name}:
     get:
@@ -167,9 +167,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error/HTTPValidationError'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          $ref: '#/components/schemas/Error/responses/BadRequest'
 
   /stats/med/{test_name}:
     get:
@@ -198,9 +198,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error/HTTPValidationError'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          $ref: '#/components/schemas/Error/responses/BadRequest'
 
   /stats/percent/25th/{test_name}:
     get:
@@ -230,9 +230,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error/HTTPValidationError'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          $ref: '#/components/schemas/Error/responses/BadRequest'
 
   /stats/percent/75th/{test_name}:
     get:
@@ -262,9 +262,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error/HTTPValidationError'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          $ref: '#/components/schemas/Error/responses/BadRequest'
 
   /teacher/add/grades:
     get:
@@ -321,9 +321,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error/HTTPValidationError'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          $ref: '#/components/schemas/Error/responses/BadRequest'
 
   /teacher/change/grade:
     get:
@@ -359,12 +359,76 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/HTTPValidationError'
+                $ref: '#/components/schemas/Error/HTTPValidationError'
         '400':
-          $ref: '#/components/responses/BadRequest'
+          $ref: '#/components/schemas/Error/responses/BadRequest'
+
+  /admin/add/students:
+    post:
+      summary: Add a student to the system
+      description: >
+        Gets parameters of student, in order to add it to the system
+      operationId: add_student_to_system
+      tags: [ admin ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Student"
+      responses:
+        "201":
+          description: Student created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AddStudentResponse"
+              examples:
+                success:
+                  summary: student added successfully
+                  value:
+                    message: Added student successfully
+                    added student: "Student(id=12345, name='David', grade='10A')"
+                failure:
+                  summary: student addition to the system has failed without an error
+                  value:
+                    message: couldn't add student to the system
+        "400":
+          $ref: '#/components/schemas/Error/responses/BadRequest'
+          "422":
+            $ref: '#/components/schemas/Error/HTTPValidationError'
+
 
 components:
   schemas:
+    Student:
+      type: object
+      required:
+        - student_id
+        - student_name
+        - grade_level
+      properties:
+        student_id:
+          type: integer
+          example: 12345
+        student_name:
+          type: string
+          example: David Cohen
+        grade_level:
+          type: string
+          example: 'י"ב1'
+
+    AddStudentResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+        added student:
+          type: string
+          description: a string representation of the added student, only in case of success
+
     Error:
       type: object
       required:
@@ -376,7 +440,7 @@ components:
           example: 404
         message:
           type: string
-          example: Note not found
+          example: Student not found
         details:
           type: array
           items:
@@ -384,46 +448,46 @@ components:
           example:
             - "Couldn't find the student with the given ID"
 
-    HTTPValidationError:
-      type: object
-      properties:
-        detail:
-          type: array
-          items:
-            $ref: '#/components/schemas/Error'
+      HTTPValidationError:
+        type: object
+        properties:
+          detail:
+            type: array
+            items:
+              $ref: '#/components/schemas/Error'
 
-  responses:
-    NotFound:
-      description: The requested note does not exist
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            code: 404
-            message: "Student not found"
+      responses:
+        NotFound:
+          description: The requested student does not exist
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: 404
+                message: "Student not found"
 
-    BadRequest:
-      description: Request payload failed validation
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            code: 400
-            message: Validation error
-            details:
-               - "Couldn't find the student with the given ID"
+        BadRequest:
+          description: Bad request or business logic error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: 400
+                message: Bad request
+                details:
+                  - "The student is already in the data-storage"
 
-    ValidationError:
-      description: Request payload failed validation
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error'
-          example:
-            code: 422
-            message: Validation error
-            details:
-              - "Student id: must be an integer"
-              - "Student name: must be a string"
+        ValidationError:
+          description: Request payload failed validation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: 422
+                message: Validation error
+                details:
+                  - "Student id: must be an integer"
+                  - "Student name: must be a string"
