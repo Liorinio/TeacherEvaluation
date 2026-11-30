@@ -9,3 +9,4 @@ pandas
 pandas-stubs
 fastapi
 uvicorn
+starlette

@@ -294,6 +294,7 @@ paths:
           description: The student's score on the test
           schema:
             type: integer
+            minimum: 0
             example: 85
         - name: comments
           in: query
@@ -378,21 +379,127 @@ paths:
               $ref: "#/components/schemas/Student"
       responses:
         "201":
-          description: Student created successfully
+          description: Student added successfully to the system
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AddStudentResponse"
               examples:
                 success:
-                  summary: student added successfully
+                  summary: Student added successfully
                   value:
                     message: Added student successfully
-                    added student: "Student(id=12345, name='David', grade='10A')"
+                    added student: "Student(student_id=12345, student_name='David', grade_level=י''ב1, enroll_date=2026-07-21T10:00:00Z)"
                 failure:
-                  summary: student addition to the system has failed without an error
+                  summary: Student addition to the system has failed without an error
                   value:
                     message: couldn't add student to the system
+        "400":
+          $ref: '#/components/schemas/Error/responses/BadRequest'
+          "422":
+            $ref: '#/components/schemas/Error/HTTPValidationError'
+
+  /admin/add/scores:
+    post:
+      summary: Add a score to the system
+      description: >
+        Gets parameters of student, in order to add it to the system
+      operationId: add_student_to_system
+      tags: [ admin ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Student"
+      responses:
+        "201":
+          description: Score added successfully to the system
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AddScoreResponse"
+              examples:
+                success:
+                  summary: student added successfully
+                  value:
+                    message: Added score successfully
+                    added student: "TestGrade(id=12345, test_name=Past Simple מבחן, grade=י''ב1, comments=amazing, test_date=2026-07-21T10:00:00Z)"
+                failure:
+                  summary: Score addition to the system has failed without an error
+                  value:
+                    message: Couldn't add score to the system
+        "400":
+          $ref: '#/components/schemas/Error/responses/BadRequest'
+          "422":
+            $ref: '#/components/schemas/Error/HTTPValidationError'
+
+  /admin/add/exams:
+    post:
+      summary: Add an exam to the system
+      description: >
+        Gets parameters of an exam, in order to add it to the system
+      operationId: add_exam_to_system
+      tags: [ admin ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Exam"
+      responses:
+        "201":
+          description: Exam added successfully to the system
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AddExamResponse"
+              examples:
+                success:
+                  summary: Exam added successfully
+                  value:
+                    message: Added exam successfully
+                    added student: "Exam(test_id=12345, subject_id=490532, test_name=Past Simple מבחן, test_date=2026-07-21T10:00:00Z)"
+                failure:
+                  summary: Exam addition to the system has failed without an error
+                  value:
+                    message: couldn't add exam to the system
+        "400":
+          $ref: '#/components/schemas/Error/responses/BadRequest'
+          "422":
+            $ref: '#/components/schemas/Error/HTTPValidationError'
+
+
+  /admin/add/subjects:
+    post:
+      summary: Add a subject to the system
+      description: >
+        Gets parameters of a subject, in order to add it to the system
+      operationId: add_exam_to_system
+      tags: [ admin ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Exam"
+      responses:
+        "201":
+          description: Subject added successfully to the system
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AddSubjectResponse"
+              examples:
+                success:
+                  summary: Subject added successfully
+                  value:
+                    message: Added exam successfully
+                    added student: "Subject(subject_id=12345, subject_name=English)"
+                failure:
+                  summary: Subject addition to the system has failed without an error
+                  value:
+                    message: couldn't add subject to the system
         "400":
           $ref: '#/components/schemas/Error/responses/BadRequest'
           "422":
@@ -407,6 +514,7 @@ components:
         - student_id
         - student_name
         - grade_level
+        - enroll_date
       properties:
         student_id:
           type: integer
@@ -417,6 +525,69 @@ components:
         grade_level:
           type: string
           example: 'י"ב1'
+        enroll_date:
+          type: date-time
+          example: "2026-07-21T10:00:00Z"
+
+    Subject:
+      type: object
+      required:
+        - subject_id
+        - subject_name
+      properties:
+        subject_id:
+          type: integer
+          example: 12345
+        subject_name:
+          type: string
+          example: "English"
+
+    TestGrade:
+      type: object
+      required:
+        - student_id
+        - test_name
+        - score
+        - comments
+        - test_date
+      properties:
+        student_id:
+          type: integer
+          example: 12345
+        test_name:
+          type: string
+          example: "מבחן past simple"
+        score:
+          type: integer
+          minimum: 0
+          example: 85
+        comments:
+          type: string
+          example: "amazing"
+        test_date:
+          type: date-time
+          example: "2026-07-21T10:00:00Z"
+
+    Exam:
+      type: object
+      required:
+        - test_id
+        - subject_id
+        - test_name
+        - test_date
+      properties:
+        test_id:
+          type: integer
+          example: 12345
+        subject_id:
+          type: integer
+          example: 12345
+        test_name:
+          type: string
+          example: "מבחן past simple"
+        test_date:
+          type: date-time
+          example: "2026-07-21T10:00:00Z"
 
     AddStudentResponse:
       type: object
@@ -428,6 +599,42 @@ components:
         added student:
           type: string
           description: a string representation of the added student, only in case of success
+
+
+    AddScoreResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+        added student:
+          type: string
+          description: a string representation of the added score, only in case of success
+
+
+    AddExamResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+        added student:
+          type: string
+          description: a string representation of the added exam, only in case of success
+
+
+    AddSubjectResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+        added student:
+          type: string
+          description: a string representation of the added subject, only in case of success
 
     Error:
       type: object

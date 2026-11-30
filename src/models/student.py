@@ -5,7 +5,7 @@ class Student:
     student_id: int
     student_name: str
     grade_level : str
-    enroll_date = datetime
+    enroll_date: datetime
 
     def __init__(self, student_id: int, student_name: str, grade_level: str, enroll_date: datetime):
         self.student_id = student_id

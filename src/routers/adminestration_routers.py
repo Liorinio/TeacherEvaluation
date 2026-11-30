@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException, Depends
-from src.services.administration_services import add_score, add_student, add_subject, add_test, delete_student, delete_subject, delete_test
+from src.services.administration_services import add_score, add_student, add_subject, add_test, delete_student, \
+    delete_subject, delete_test
 from src.models.student import Student
 from src.models.grade import TestGrade
 from src.models.exam import Exam
@@ -12,12 +13,13 @@ from src.database.database_dependencies import get_exam_dal, get_score_dal, get_
 
 admin_router = APIRouter()
 
+
 @admin_router.post("/add/students", status_code=201)
 def add_student_to_system(student: Student, students_db: StudentDAL = Depends(get_student_dal)):
     try:
         added_student = add_student(student, students_db)
         if added_student:
-            return {"message": "Added student successfully","added student": added_student.__str__()}
+            return {"message": "Added student successfully", "added student": added_student.__str__()}
         else:
             return {"message": "couldn't add student to the system"}
 
@@ -26,12 +28,13 @@ def add_student_to_system(student: Student, students_db: StudentDAL = Depends(ge
     except Exception as error:
         raise HTTPException(status_code=400, detail=str(error))
 
+
 @admin_router.post("/add/scores", status_code=201)
 def add_score_to_system(score: TestGrade, score_db: ScoreDAL = Depends(get_score_dal)):
     try:
         added_score = add_score(score, score_db)
         if added_score:
-            return {"added student": added_score.__str__()}
+            return {"added score": added_score.__str__()}
         else:
             return {"message": "couldn't add score to the system"}
 
@@ -40,12 +43,13 @@ def add_score_to_system(score: TestGrade, score_db: ScoreDAL = Depends(get_score
     except Exception as error:
         raise HTTPException(status_code=400, detail=str(error))
 
-@admin_router.post("/add/exams")
+
+@admin_router.post("/add/exams", status_code=201)
 def add_exam_to_system(test: Exam, test_db: ExamDAL = Depends(get_exam_dal)):
     try:
         added_exam = add_test(test, test_db)
         if added_exam:
-            return {"added student": added_exam.__str__()}
+            return {"added exam": added_exam.__str__()}
         else:
             return {"message": "couldn't add test to the system"}
 
@@ -60,7 +64,7 @@ def add_subject_to_system(subject: Subject, subject_db: SubjectDAL = Depends(get
     try:
         added_exam = add_subject(subject, subject_db)
         if added_exam:
-            return {"added student": added_exam.__str__()}
+            return {"added subject": added_exam.__str__()}
         else:
             return {"message": "couldn't add subject to the system"}
 
@@ -68,6 +72,7 @@ def add_subject_to_system(subject: Subject, subject_db: SubjectDAL = Depends(get
         raise HTTPException(status_code=400, detail=str(error))
     except Exception as error:
         raise HTTPException(status_code=400, detail=str(error))
+
 
 @admin_router.delete("/delete/student", status_code=204)
 def delete_student_from_system(student_id: int, students_db: StudentDAL = Depends(get_student_dal)):
@@ -82,6 +87,7 @@ def delete_student_from_system(student_id: int, students_db: StudentDAL = Depend
         raise HTTPException(status_code=400, detail=str(error))
     except Exception as error:
         raise HTTPException(status_code=400, detail=str(error))
+
 
 @admin_router.delete("/delete/subject", status_code=204)
 def delete_subject_from_system(student_id: int, subjects_db: SubjectDAL = Depends(get_subject_dal)):
