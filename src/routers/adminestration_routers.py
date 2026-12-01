@@ -77,11 +77,10 @@ def add_subject_to_system(subject: Subject, subject_db: SubjectDAL = Depends(get
 @admin_router.delete("/delete/student", status_code=204)
 def delete_student_from_system(student_id: int, students_db: StudentDAL = Depends(get_student_dal)):
     try:
-        added_student = delete_student(student_id, students_db)
-        if added_student:
-            return {"deleted student": added_student.__str__()}
-        else:
-            return {"message": "couldn't delete student from the system"}
+        deleted_student = delete_student(student_id, students_db)
+        if not deleted_student:
+            raise HTTPException(status_code=404, detail=f"Student with ID {student_id} not found")
+        return None
 
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
@@ -90,13 +89,12 @@ def delete_student_from_system(student_id: int, students_db: StudentDAL = Depend
 
 
 @admin_router.delete("/delete/subject", status_code=204)
-def delete_subject_from_system(student_id: int, subjects_db: SubjectDAL = Depends(get_subject_dal)):
+def delete_subject_from_system(subject_id: int, subjects_db: SubjectDAL = Depends(get_subject_dal)):
     try:
-        added_subject = delete_subject(student_id, subjects_db)
-        if added_subject:
-            return {"deleted subject": added_subject.__str__()}
-        else:
-            return {"message": "couldn't delete subject from the system"}
+        deleted_subject = delete_subject(subject_id, subjects_db)
+        if not deleted_subject:
+            raise HTTPException(status_code=404, detail=f"Subject with ID {subject_id} not found")
+        return None
 
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
@@ -107,11 +105,10 @@ def delete_subject_from_system(student_id: int, subjects_db: SubjectDAL = Depend
 @admin_router.delete("/delete/test", status_code=204)
 def delete_test_from_system(test_name: str, test_id: int, exams_db: ExamDAL = Depends(get_exam_dal)):
     try:
-        added_test = delete_test(test_name, test_id, exams_db)
-        if added_test:
-            return {"deleted test": added_test.__str__()}
-        else:
-            return {"message": "couldn't delete test from the system"}
+        deleted_test = delete_test(test_name, test_id, exams_db)
+        if not deleted_test:
+            raise HTTPException(status_code=404, detail=f"Test with ID {test_id} not found")
+        return None
 
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
