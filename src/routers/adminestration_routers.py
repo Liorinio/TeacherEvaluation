@@ -74,7 +74,7 @@ def add_subject_to_system(subject: Subject, subject_db: SubjectDAL = Depends(get
         raise HTTPException(status_code=400, detail=str(error))
 
 
-@admin_router.delete("/delete/student", status_code=204)
+@admin_router.delete("/delete/student_id", status_code=204)
 def delete_student_from_system(student_id: int, students_db: StudentDAL = Depends(get_student_dal)):
     try:
         deleted_student = delete_student(student_id, students_db)
@@ -88,7 +88,7 @@ def delete_student_from_system(student_id: int, students_db: StudentDAL = Depend
         raise HTTPException(status_code=400, detail=str(error))
 
 
-@admin_router.delete("/delete/subject", status_code=204)
+@admin_router.delete("/delete/subject_id", status_code=204)
 def delete_subject_from_system(subject_id: int, subjects_db: SubjectDAL = Depends(get_subject_dal)):
     try:
         deleted_subject = delete_subject(subject_id, subjects_db)
@@ -102,7 +102,7 @@ def delete_subject_from_system(subject_id: int, subjects_db: SubjectDAL = Depend
         raise HTTPException(status_code=400, detail=str(error))
 
 
-@admin_router.delete("/delete/test", status_code=204)
+@admin_router.delete("/delete/test_id", status_code=204)
 def delete_test_from_system(test_name: str, test_id: int, exams_db: ExamDAL = Depends(get_exam_dal)):
     try:
         deleted_test = delete_test(test_name, test_id, exams_db)

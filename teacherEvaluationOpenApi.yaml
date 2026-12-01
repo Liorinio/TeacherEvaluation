@@ -502,9 +502,84 @@ paths:
                     message: couldn't add subject to the system
         "400":
           $ref: '#/components/schemas/Error/responses/BadRequest'
-          "422":
-            $ref: '#/components/schemas/Error/HTTPValidationError'
+        "422":
+          $ref: '#/components/schemas/Error/HTTPValidationError'
 
+  /admin/delete/student/{student_id}:
+    delete:
+      summary: Delete a student from the system
+      description: >
+        Gets parameters of a student, in order to delete it from the system
+      operationId: delete_student_from_system
+      tags: [ admin ]
+      parameters:
+        - name: student_id
+          in: path
+          required: true
+          description: The student's id
+          schema:
+            type: integer
+            example: 307957682
+      responses:
+        "204":
+          description: Student deleted successfully (No Content)
+        "400":
+          $ref: "#/components/schemas/Error/responses/BadRequest"
+        "404":
+          $ref: "#/components/schemas/Error/responses/NotFound"
+        "422":
+          $ref: "#/components/schemas/Error/responses/ValidationError"
+
+
+  /admin/delete/student/{test_id}:
+    delete:
+      summary: Delete a test from the system
+      description: >
+        Gets parameters of a test, in order to delete it from the system
+      operationId: delete_test_from_system
+      tags: [ admin ]
+      parameters:
+        - name: test_id
+          in: path
+          required: true
+          description: The test's id
+          schema:
+            type: integer
+            example: 307957682
+      responses:
+        "204":
+          description: Test deleted successfully (No Content)
+        "400":
+          $ref: "#/components/schemas/Error/responses/BadRequest"
+        "404":
+          $ref: "#/components/schemas/Error/responses/NotFound"
+        "422":
+          $ref: "#/components/schemas/Error/responses/ValidationError"
+
+  /admin/delete/student/{subject_id}:
+    delete:
+      summary: Delete a subject from the system
+      description: >
+        Gets parameters of a subject, in order to delete it from the system
+      operationId: delete_test_from_system
+      tags: [ admin ]
+      parameters:
+        - name: subject_id
+          in: path
+          required: true
+          description: The subject's id
+          schema:
+            type: integer
+            example: 307957682
+      responses:
+        "204":
+          description: Subject deleted successfully (No Content)
+        "400":
+          $ref: "#/components/schemas/Error/responses/BadRequest"
+        "404":
+          $ref: "#/components/schemas/Error/responses/NotFound"
+        "422":
+          $ref: "#/components/schemas/Error/responses/ValidationError"
 
 components:
   schemas:
