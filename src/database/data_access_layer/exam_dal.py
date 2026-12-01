@@ -13,7 +13,7 @@ class ExamDAL:
         if not existing_subject:
             raise ValueError("The student is already deleted from the database")
 
-        stmt = delete(Exam).where(Exam.test_title==test_title).where(Exam.test_id==test_id)
+        stmt = delete(Exam).where(Exam.test_title==test_title).where(Exam.exam_id == test_id)
         self.db.execute(stmt)
         self.db.commit()
 

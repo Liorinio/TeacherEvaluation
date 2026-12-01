@@ -13,12 +13,12 @@ class ScoreDAL:
         if not existing_score:
             raise ValueError("The score is already deleted from the database")
 
-        stmt = delete(TestGrade).where(TestGrade.test_name==test_name).where(TestGrade.student_id==student_id)
+        stmt = delete(TestGrade).where(TestGrade.test_title == test_name).where(TestGrade.student_id == student_id)
         self.db.execute(stmt)
         self.db.commit()
 
     def add_grade(self, grade: TestGrade):
-        existing_score = self.db.query(TestGrade).filter_by(student_id=grade.student_id).filter_by(test_name=grade.test_name).first()
+        existing_score = self.db.query(TestGrade).filter_by(student_id=grade.student_id).filter_by(test_name=grade.test_title).first()
 
         if existing_score:
             raise ValueError("The grade is already in the data-storage")

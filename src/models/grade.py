@@ -3,19 +3,19 @@ from datetime import datetime
 
 class TestGrade:
     student_id: int
-    test_name: str
+    test_title: str
     score: int
     comments: str
     test_date: datetime
 
     def __init__(self, student_id: int, test_name: str, score: int, comments: str, test_date: datetime):
         self.student_id = student_id
-        self.test_name = test_name
+        self.test_title = test_name
         self.update_evaluation(score, comments)
         self.test_date = test_date
 
     def get_test_name(self) -> str:
-        return self.test_name
+        return self.test_title
 
     def get_student_id(self) -> int:
         return self.student_id
@@ -45,7 +45,7 @@ class TestGrade:
     def __str__(self) -> str:
         return (
                 f"student id: {self.student_id}, "
-                f"test name: {self.test_name}, "
+                f"test name: {self.test_title}, "
                 f"score: {self.score}, "
                 f"comments: {self.comments}, "
                 f"test date: {self.test_date}"
