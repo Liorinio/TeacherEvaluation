@@ -22,6 +22,9 @@ class Exam:
     def get_test_title(self):
         return self.test_title
 
+    def get_test_date(self):
+        return self.test_date
+
     def set_test_title(self, title: str):
         self.test_title = title
 

@@ -23,6 +23,7 @@ class ScoreDAL:
         if existing_score:
             raise ValueError("The grade is already in the data-storage")
 
+        grade.update_evaluation(grade.get_score(), grade.comments)
         self.db.add(grade)
         self.db.commit()
         self.db.refresh(grade)

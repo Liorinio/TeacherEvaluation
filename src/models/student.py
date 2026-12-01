@@ -19,6 +19,12 @@ class Student:
     def get_name(self):
         return self.student_name
 
+    def get_student_grade_level(self):
+        return self.grade_level
+
+    def get_enroll_date(self):
+        return self.enroll_date
+
     def set_student_name(self, student_name: str):
         self.student_name = student_name
 

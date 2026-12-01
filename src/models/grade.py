@@ -20,6 +20,12 @@ class TestGrade:
     def get_student_id(self) -> int:
         return self.student_id
 
+    def get_comments(self):
+        return self.comments
+
+    def get_test_date(self):
+        return self.test_date
+
     def __set_score__(self, score: int):
         self.score = max(0, min(score, 100))
 
