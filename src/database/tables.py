@@ -37,10 +37,10 @@ class Exam(Base):
 class Grade(Base):
     __tablename__ = "grades"
 
-    student_id: Mapped[int] = mapped_column(Integer, ForeignKey("students.student_id"), nullable=False)
-    exam_id: Mapped[int] = mapped_column(Integer, ForeignKey("exams.exam_id"), nullable=False)
+    student_id: Mapped[int] = mapped_column(Integer, ForeignKey("students.student_id"), nullable=False, primary_key=True)
+    exam_id: Mapped[int] = mapped_column(Integer, ForeignKey("exams.exam_id"), nullable=False, primary_key=True)
     test_title: Mapped[str] = mapped_column(String, nullable=False)
-    comments: Mapped[int] = mapped_column(String, nullable=False)
+    comments: Mapped[str] = mapped_column(String, nullable=False)
     score: Mapped[int] = mapped_column(Integer, nullable=False)
     test_date: Mapped[datetime] = mapped_column(DateTime, nullable=False)
 
