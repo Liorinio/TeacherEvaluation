@@ -581,6 +581,28 @@ paths:
         "422":
           $ref: "#/components/schemas/Error/responses/ValidationError"
 
+  /health_check:
+    get:
+      tags:
+        - system
+      summary: Health Check
+      description: בודק שהשרת פעיל וזמין לקבלת בקשות.
+      operationId: health_check
+      responses:
+        "200":
+          description: Server is running
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+                    example: running
+
+
 components:
   schemas:
     Student:

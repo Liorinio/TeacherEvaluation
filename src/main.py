@@ -26,9 +26,9 @@ app.include_router(stats_router, prefix="/stats", tags=["stats"])
 app.include_router(teacher_router, prefix="/teacher", tags=["teacher"])
 
 
-@app.get("/heath_check")
-def heath_check():
-    return {"satus: running"}
+@app.get("/health_check", tags=["system"])
+def health_check():
+    return {"satus": "running"}
 
 @app.get("/", include_in_schema=False)
 def root():
