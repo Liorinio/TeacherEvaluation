@@ -10,4 +10,4 @@ pandas-stubs
 fastapi
 uvicorn
 starlette
-pyymal
+pyyaml
