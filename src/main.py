@@ -8,7 +8,7 @@ from routers.adminestration_routers import admin_router
 from routers.graph_routers import graph_router
 from routers.stats_router import stats_router
 from routers.teacher_routers import teacher_router
-from utils import replace_openapi
+from src.utils.restapi_utils import replace_openapi, restapi_middleware
 
 app = FastAPI(
     title="Teacher Evaluation API",
@@ -18,6 +18,7 @@ app = FastAPI(
 Base.metadata.create_all(bind=engine)
 
 app.openapi = replace_openapi
+app.middleware("http")(restapi_middleware)
 
 
 app.include_router(graph_router, prefix="/plots", tags=["plots"])
