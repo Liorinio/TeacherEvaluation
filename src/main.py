@@ -29,7 +29,7 @@ app.include_router(teacher_router, prefix="/teacher", tags=["teacher"])
 
 @app.get("/health_check", tags=["system"])
 def health_check():
-    return {"satus": "running"}
+    return {"status": "running"}
 
 @app.get("/", include_in_schema=False)
 def root():
