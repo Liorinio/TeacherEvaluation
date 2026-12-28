@@ -1,10 +1,7 @@
 from fastapi import APIRouter, HTTPException, Depends
+from models.json_models import StudentCreate, ExamCreate, TestGradeCreate, SubjectCreate
 from src.services.administration_services import add_score, add_student, add_subject, add_test, delete_student, \
     delete_subject, delete_test
-from src.models.student import Student
-from src.models.grade import TestGrade
-from src.models.exam import Exam
-from src.models.subject import Subject
 from src.database.data_access_layer.student_dal import StudentDAL
 from src.database.data_access_layer.score_dal import ScoreDAL
 from src.database.data_access_layer.subject_dal import SubjectDAL
@@ -15,7 +12,7 @@ admin_router = APIRouter()
 
 
 @admin_router.post("/add/students", status_code=201)
-def add_student_to_system(student: Student, students_db: StudentDAL = Depends(get_student_dal)):
+def add_student_to_system(student: StudentCreate, students_db: StudentDAL = Depends(get_student_dal)):
     try:
         added_student = add_student(student, students_db)
         if added_student:
@@ -30,7 +27,7 @@ def add_student_to_system(student: Student, students_db: StudentDAL = Depends(ge
 
 
 @admin_router.post("/add/scores", status_code=201)
-def add_score_to_system(score: TestGrade, score_db: ScoreDAL = Depends(get_score_dal)):
+def add_score_to_system(score: TestGradeCreate, score_db: ScoreDAL = Depends(get_score_dal)):
     try:
         added_score = add_score(score, score_db)
         if added_score:
@@ -45,7 +42,7 @@ def add_score_to_system(score: TestGrade, score_db: ScoreDAL = Depends(get_score
 
 
 @admin_router.post("/add/exams", status_code=201)
-def add_exam_to_system(test: Exam, test_db: ExamDAL = Depends(get_exam_dal)):
+def add_exam_to_system(test: ExamCreate, test_db: ExamDAL = Depends(get_exam_dal)):
     try:
         added_exam = add_test(test, test_db)
         if added_exam:
@@ -60,7 +57,7 @@ def add_exam_to_system(test: Exam, test_db: ExamDAL = Depends(get_exam_dal)):
 
 
 @admin_router.post("/add/subjects", status_code=201)
-def add_subject_to_system(subject: Subject, subject_db: SubjectDAL = Depends(get_subject_dal)):
+def add_subject_to_system(subject: SubjectCreate, subject_db: SubjectDAL = Depends(get_subject_dal)):
     try:
         added_exam = add_subject(subject, subject_db)
         if added_exam:

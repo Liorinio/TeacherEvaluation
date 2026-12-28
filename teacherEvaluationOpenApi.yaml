@@ -5,7 +5,7 @@ info:
   version: 1.0.0
 
 servers:
-  - url: https://api.example.com
+  - url: http://127.0.0.1:8080
     description: API server (replace with your actual host)
 
 paths:
@@ -424,7 +424,7 @@ paths:
                   summary: student added successfully
                   value:
                     message: Added score successfully
-                    added student: "TestGrade(id=12345, test_name=Past Simple מבחן, grade=י''ב1, comments=amazing, test_date=2026-07-21T10:00:00Z)"
+                    added score: "TestGrade(id=12345, test_name=Past Simple מבחן, grade=י''ב1, comments=amazing, test_date=2026-07-21T10:00:00Z)"
                 failure:
                   summary: Score addition to the system has failed without an error
                   value:
@@ -459,7 +459,7 @@ paths:
                   summary: Exam added successfully
                   value:
                     message: Added exam successfully
-                    added student: "Exam(test_id=12345, subject_id=490532, test_name=Past Simple מבחן, test_date=2026-07-21T10:00:00Z)"
+                    added exam: "Exam(test_id=12345, subject_id=490532, test_name=Past Simple מבחן, test_date=2026-07-21T10:00:00Z)"
                 failure:
                   summary: Exam addition to the system has failed without an error
                   value:
@@ -475,14 +475,14 @@ paths:
       summary: Add a subject to the system
       description: >
         Gets parameters of a subject, in order to add it to the system
-      operationId: add_exam_to_system
+      operationId: add_subejct_to_system
       tags: [ admin ]
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Exam"
+              $ref: "#/components/schemas/Subject"
       responses:
         "201":
           description: Subject added successfully to the system
@@ -495,7 +495,7 @@ paths:
                   summary: Subject added successfully
                   value:
                     message: Added exam successfully
-                    added student: "Subject(subject_id=12345, subject_name=English)"
+                    added subject: "Subject(subject_id=12345, subject_name=English)"
                 failure:
                   summary: Subject addition to the system has failed without an error
                   value:
