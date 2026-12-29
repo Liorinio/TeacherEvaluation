@@ -4,15 +4,17 @@ from datetime import datetime
 class TestGrade:
     student_id: int
     test_title: str
+    exam_id: int
     score: int
     comments: str
     test_date: datetime
 
-    def __init__(self, student_id: int, test_name: str, score: int, comments: str, test_date: datetime):
+    def __init__(self, student_id: int, test_title: str, score: int, comments: str, test_date: datetime, exam_id: int):
         self.student_id = student_id
-        self.test_title = test_name
+        self.test_title = test_title
         self.update_evaluation(score, comments)
         self.test_date = test_date
+        self.exam_id = exam_id
 
     def get_test_name(self) -> str:
         return self.test_title
@@ -46,6 +48,7 @@ class TestGrade:
         return (
                 f"student id: {self.student_id}, "
                 f"test name: {self.test_title}, "
+                f"exam id: {self.exam_id}, "
                 f"score: {self.score}, "
                 f"comments: {self.comments}, "
                 f"test date: {self.test_date}"

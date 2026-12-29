@@ -7,8 +7,8 @@ class Exam:
     test_title: str
     test_date: datetime
 
-    def __init__(self, test_id: int, subject_id: int, test_title: str, test_date: datetime):
-        self.exam_id = test_id
+    def __init__(self, exam_id: int, subject_id: int, test_title: str, test_date: datetime):
+        self.exam_id = exam_id
         self.subject_id = subject_id
         self.test_title = test_title
         self.test_date = test_date

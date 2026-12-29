@@ -10,9 +10,9 @@ from src.database.database_dependencies import get_score_dal, get_student_dal
 teacher_router = APIRouter()
 
 @teacher_router.post("/add/grades", status_code=201)
-def add_score_to_student(student_id: int, test_name: str, score: int, comments: str, test_date: datetime, grades_db: ScoreDAL = Depends(get_score_dal), student_db: StudentDAL = Depends(get_student_dal)):
+def add_score_to_student(student_id: int, test_name: str, score: int, comments: str, exam_id: int, test_date: datetime, grades_db: ScoreDAL = Depends(get_score_dal), student_db: StudentDAL = Depends(get_student_dal)):
     try:
-        added_grade = add_student_grade(student_id, test_name, score, comments, test_date, grades_db, student_db)
+        added_grade = add_student_grade(student_id, test_name, score, comments, exam_id, test_date, grades_db, student_db)
         if added_grade:
             return {"message": "Added grade successfully", "added grade": added_grade.__str__()}
         else:

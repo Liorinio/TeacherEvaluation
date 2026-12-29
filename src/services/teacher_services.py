@@ -4,7 +4,7 @@ from src.database.data_access_layer.student_dal import StudentDAL
 from src.models.grade import TestGrade
 
 
-def add_student_grade(student_id: int, test_name: str, score: int, comments: str, test_date: datetime, grades_db: ScoreDAL | None, student_db: StudentDAL | None):
+def add_student_grade(student_id: int, test_name: str, score: int, comments: str, exam_id: int, test_date: datetime, grades_db: ScoreDAL | None, student_db: StudentDAL | None):
     if grades_db is not None and student_db is not None:
         student = student_db.get_student_by_id(student_id)
         if not student:
@@ -14,7 +14,7 @@ def add_student_grade(student_id: int, test_name: str, score: int, comments: str
         if not student_grade:
             raise ValueError(f"score of student with ID {student_id} is already exists.")
 
-        test_grade = TestGrade(student_id, test_name, score, comments, test_date)
+        test_grade = TestGrade(student_id=student_id, test_title=test_name, score=score, comments=comments, test_date=test_date, exam_id=exam_id)
         is_grade_added = grades_db.add_grade(test_grade)
 
         if is_grade_added:
