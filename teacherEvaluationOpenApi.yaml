@@ -403,15 +403,15 @@ paths:
     post:
       summary: Add a score to the system
       description: >
-        Gets parameters of student, in order to add it to the system
-      operationId: add_student_to_system
+        Gets parameters of score, in order to add it to the system
+      operationId: add_score_to_system
       tags: [ admin ]
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Student"
+              $ref: "#/components/schemas/TestGrade"
       responses:
         "201":
           description: Score added successfully to the system

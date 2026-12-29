@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Optional
 from pydantic import BaseModel, Field, ConfigDict
 
@@ -6,6 +6,7 @@ class StudentBase(BaseModel):
     student_id: int = Field(..., ge=1, description="unique id of a student", examples=[12345])
     student_name: str = Field(..., min_length=2, max_length=100, examples=["David Cohen"])
     grade_level: str = Field(..., min_length=1, max_length=20, examples=['י"ב1'])
+    enroll_date: datetime = Field(..., description="enroll date to the school", examples=["2026-09-01T08:00:00"])
 
 
 class StudentCreate(StudentBase):
@@ -22,9 +23,10 @@ class StudentResponse(StudentBase):
 
 
 class ExamBase(BaseModel):
-    test_name: str = Field(..., min_length=2, max_length=100, examples=["Math_Exam"])
-    subject: Optional[str] = Field(None, min_length=2, max_length=50, examples=["Mathematics"])
-    test_date: date = Field(..., examples=["2026-11-30"])
+    exam_id: int = Field(..., ge=1, examples=[101])
+    subject_id: int = Field(..., ge=1, examples=[1])
+    test_title: str = Field(..., min_length=2, max_length=100, examples=["Math_Bagrut_Sim1"])
+    test_date: datetime = Field(..., examples=["2026-11-18T09:00:00"])
 
 
 class ExamCreate(ExamBase):
@@ -32,8 +34,9 @@ class ExamCreate(ExamBase):
 
 
 class ExamUpdate(BaseModel):
-    subject: Optional[str] = Field(None, min_length=2, max_length=50)
-    test_date: Optional[date] = None
+    subject_id: Optional[int] = Field(None, ge=1)
+    test_title: Optional[str] = Field(None, min_length=2, max_length=100)
+    test_date: Optional[datetime] = None
 
 
 class ExamResponse(ExamBase):
@@ -41,11 +44,12 @@ class ExamResponse(ExamBase):
 
 
 class TestGradeBase(BaseModel):
-    student_id: int = Field(..., ge=1, examples=[12345])
-    test_name: str = Field(..., min_length=2, max_length=100, examples=["Math_Exam"])
-    score: int = Field(..., ge=0, le=100, description="score between 0-100", examples=[88])
-    comments: Optional[str] = Field(None, max_length=500, examples=["Excellent work"])
-    test_date: Optional[date] = Field(None, examples=["2026-11-30"])
+    student_id: int = Field(..., ge=1, examples=[4001])
+    exam_id: int = Field(..., ge=1, examples=[101])
+    test_title: str = Field(..., min_length=2, max_length=100, examples=["Math_Bagrut_Sim1"])
+    comments: str = Field(default="", max_length=500, examples=["שליטה מצוינת בחקירת פונקציות"])
+    score: int = Field(..., ge=0, le=100, examples=[88])
+    test_date: datetime = Field(..., examples=["2026-11-18T09:00:00"])
 
 
 class TestGradeCreate(TestGradeBase):

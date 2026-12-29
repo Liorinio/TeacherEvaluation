@@ -1,12 +1,12 @@
 from fastapi import FastAPI
 import uvicorn
 from starlette.responses import RedirectResponse
-from database.database_connection import engine
-from database.tables import Base
-from routers.adminestration_routers import admin_router
-from routers.graph_routers import graph_router
-from routers.stats_router import stats_router
-from routers.teacher_routers import teacher_router
+from src.database.database_connection import engine
+from src.database.tables import Base
+from src.routers.adminestration_routers import admin_router
+from src.routers.graph_routers import graph_router
+from src.routers.stats_router import stats_router
+from src.routers.teacher_routers import teacher_router
 from src.utils.restapi_utils import replace_openapi, restapi_middleware
 
 app = FastAPI(

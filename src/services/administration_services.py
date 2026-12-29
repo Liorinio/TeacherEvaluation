@@ -1,4 +1,4 @@
-from models.json_models import StudentCreate, ExamCreate, TestGradeCreate, SubjectCreate
+from src.models.json_models import StudentCreate, ExamCreate, TestGradeCreate, SubjectCreate
 from src.database.data_access_layer.exam_dal import ExamDAL
 from src.database.data_access_layer.score_dal import ScoreDAL
 from src.database.data_access_layer.student_dal import StudentDAL

@@ -16,7 +16,7 @@ class Student(Base):
     student_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     student_name: Mapped[str] = mapped_column(String, nullable=False)
     grade_level: Mapped[str] = mapped_column(String, nullable=False)
-    enroll_date: Mapped[datetime] = mapped_column(DateTime, nullable=True)
+    enroll_date: Mapped[datetime] = mapped_column(DateTime, nullable=False)
 
 
 class Subject(Base):

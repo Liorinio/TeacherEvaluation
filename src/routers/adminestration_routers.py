@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, Depends
-from models.json_models import StudentCreate, ExamCreate, TestGradeCreate, SubjectCreate
+from src.models.json_models import StudentCreate, ExamCreate, TestGradeCreate, SubjectCreate
 from src.services.administration_services import add_score, add_student, add_subject, add_test, delete_student, \
     delete_subject, delete_test
 from src.database.data_access_layer.student_dal import StudentDAL
