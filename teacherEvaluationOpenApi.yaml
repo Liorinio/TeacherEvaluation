@@ -643,7 +643,8 @@ components:
       type: object
       required:
         - student_id
-        - test_name
+        - test_title
+        - exam_id
         - score
         - comments
         - test_date
@@ -651,9 +652,12 @@ components:
         student_id:
           type: integer
           example: 12345
-        test_name:
+        test_title:
           type: string
           example: "מבחן past simple"
+        exam_id:
+          type: integer
+          example: 12345
         score:
           type: integer
           minimum: 0
@@ -668,12 +672,12 @@ components:
     Exam:
       type: object
       required:
-        - test_id
+        - exam_id
         - subject_id
         - test_name
         - test_date
       properties:
-        test_id:
+        exam_id:
           type: integer
           example: 12345
         subject_id:
