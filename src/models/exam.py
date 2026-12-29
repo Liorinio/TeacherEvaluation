@@ -30,7 +30,7 @@ class Exam:
 
     def __str__(self) -> str:
         return (
-                f"test id: {self.exam_id}, "
+                f"exam id: {self.exam_id}, "
                 f"subject id: {self.subject_id}, "
                 f"test title: {self.test_title}, "
                 f"test date: {self.test_date}"

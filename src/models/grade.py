@@ -47,7 +47,7 @@ class TestGrade:
     def __str__(self) -> str:
         return (
                 f"student id: {self.student_id}, "
-                f"test name: {self.test_title}, "
+                f"test title: {self.test_title}, "
                 f"exam id: {self.exam_id}, "
                 f"score: {self.score}, "
                 f"comments: {self.comments}, "
